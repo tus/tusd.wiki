@@ -1,5 +1,5 @@
 > **A small note before you start reading:**
-> The tus integration still undergoing some last minute changes. This document reflects the desired (and not actual) state, but even the desired state is still evolving for a few more days. 
+> The tus integration is still undergoing some last minute changes. This document reflects the desired (and not actual) state, but even the desired state is still evolving for a few more days. 
 
 ## Overview
 
