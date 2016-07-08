@@ -44,14 +44,17 @@ After we have received a successful response from the server, step #1 is complet
 Transloadit is running a tus server (using the tusd software) at the `/resumable` endpoint. To test, you can send an `OPTIONS` request to `https://api2.transloadit.com/resumable/` and inspect the headers in the response:
 
 ```bash
-$ curl -IXOPTIONS https://api2.transloadit.com/resumable/
+curl -IXOPTIONS https://api2.transloadit.com/resumable/
+```
+
+```http
 HTTP/1.1 200 OK
 Content-Type: text/plain; charset=utf-8
 Date: Fri, 08 Jul 2016 07:51:20 GMT
 Tus-Extension: creation,termination,concatenation
 Tus-Max-Size: 42949672960
 Tus-Resumable: 1.0.0
-Tus-Version: 1.0.0 @<--- TODO Should this not rather be: Tusd-Version: 1.0.0
+Tus-Version: 1.0.0 @<--- @TODO Should this not rather be: Tusd-Version: 1.0.0
 X-Content-Type-Options: nosniff
 Content-Length: 0
 Connection: keep-alive
