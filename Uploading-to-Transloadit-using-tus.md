@@ -62,7 +62,7 @@ Connection: keep-alive
 
 In order to tell the server to which Assembly a tus upload belongs, you have to add special metadata to the tus creation. In total, there are three values which must be presented in the metadata (if you miss one of them, the upload will silently be dropped without any error but we will probably change this in the future):
 
-* `assembly_url`: The Assembly's URL to which the upload belongs. You can obtain the value from the previous `POST` response value `status_endpoint
+* `assembly_url`: The Assembly's URL to which the upload belongs. You can obtain the value from the previous `POST` response value `status_endpoint`
 * `filename`: The file's name which will be uploaded in this tus procedure.
 * `fieldname`: The equivalent to input field names in HTML forms.
 
