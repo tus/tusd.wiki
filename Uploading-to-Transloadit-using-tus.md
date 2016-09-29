@@ -41,10 +41,10 @@ After we have received a successful response from the server, step #1 is complet
 
 ## Uploading using tus
 
-Transloadit is running a tus server (using the tusd software) at the `/resumable` endpoint. To test, you can send an `OPTIONS` request to `https://api2.transloadit.com/resumable/` and inspect the headers in the response:
+Transloadit is running a tus server (using the tusd software) at the `/resumable/files/` endpoint. To test, you can send an `OPTIONS` request to `https://api2.transloadit.com/resumable/files/` and inspect the headers in the response:
 
 ```bash
-curl -IXOPTIONS https://api2.transloadit.com/resumable/
+curl -IXOPTIONS https://api2.transloadit.com/resumable/files/
 ```
 
 ```http
@@ -62,7 +62,7 @@ Connection: keep-alive
 
 In order to tell the server to which Assembly a tus upload belongs, you have to add special metadata to the tus creation. In total, there are three values which must be presented in the metadata (if you miss one of them, the upload will silently be dropped without any error but we will probably change this in the future):
 
-* `assembly_url`: The Assembly's URL to which the upload belongs. You can obtain the value from the previous `POST` response
+* `assembly_url`: The Assembly's URL to which the upload belongs. You can obtain the value from the previous `POST` response value `status_endpoint
 * `filename`: The file's name which will be uploaded in this tus procedure.
 * `fieldname`: The equivalent to input field names in HTML forms.
 
