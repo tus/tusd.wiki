@@ -80,3 +80,19 @@ Upload-Metadata: assembly_url aHR0cHM6Ly9hcGkyLnRyYW5zbG9hZGl0LmNvbS9hc3NlbWJsaW
 After that, most of the work is done. What's still to be done is that you have to upload the actual file content to the tus upload URL using the usual procedure using `PATCH` requests.
 
 If one tus upload if finished, Transloadit will automatically process it using the parameters that you created the Assembly with - without requiring you to do anything special. Until all tus uploads have been finished the Assembly will be in the `ASSEMBLY_UPLOADING` state (although in reality, the first files may be processed already). If you are trying to add more tus uploads to an Assembly than you specified during the Assembly creation, it will be silently dropped. In the future, we want to error out hard on this.
+
+## Getting progress (and more) events over websockets
+
+When you do the initial call to `api2.transloadit.com`, it also returns a property called `websocket_path`. For example `/ws20223`. It will already contain a leading slash for you. You can then make a websocket connection then on `api2-[[instance]].transloadit.com[[websocket_path]]`.
+
+To tell the API that you want events for a particular assembly, send it a `"assembly_connect"` event with {id: [[assembly_id]]} as the argument.
+
+You will then receive the following events:
+
+- "assembly_uploading_finished",
+- "assembly_upload_meta_data_extracted"
+- "assembly_finished"
+- "assembly_upload_finished" (file)
+- "assembly_result_finished" (file)
+
+Upload progress must currently be handled by the client. In the near future, we will also provide a `"progress"` websocket event.
