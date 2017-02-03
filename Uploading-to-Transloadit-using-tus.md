@@ -35,9 +35,15 @@ Content-Disposition: form-data; name="tus_num_expected_upload_files"
 ------WebKitFormBoundaryIAWBI8vxocZzsG03--
 ```
 
-After we have received a successful response from the server, step #1 is completed and we can move on!
+After we have received a successful response from the server, step #1 is completed and we can move on! Following code block shows the response body which would follow the above request
 
-@TODO Show the example response, with the Assembly URL that we received
+```json
+{
+  "id":"02ce6150ea2811e6a35a8d1e061a5b71",
+  "status_endpoint":"https://api2-kerrigan.transloadit.com/assemblies/02ce6150ea2811e6a35a8d1e061a5b71",
+  "add_files_endpoint":"https://api2-kerrigan.transloadit.com/assemblies/02ce6150ea2811e6a35a8d1e061a5b71/add_files"
+}
+```
 
 ## Uploading using tus
 
