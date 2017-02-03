@@ -39,9 +39,8 @@ After we have received a successful response from the server, step #1 is complet
 
 ```json
 {
-  "id":"02ce6150ea2811e6a35a8d1e061a5b71",
-  "status_endpoint":"https://api2-kerrigan.transloadit.com/assemblies/02ce6150ea2811e6a35a8d1e061a5b71",
-  "add_files_endpoint":"https://api2-kerrigan.transloadit.com/assemblies/02ce6150ea2811e6a35a8d1e061a5b71/add_files"
+  "id": "02ce6150ea2811e6a35a8d1e061a5b71",
+  "status_endpoint": "https://api2-kerrigan.transloadit.com/assemblies/02ce6150ea2811e6a35a8d1e061a5b71"
 }
 ```
 
