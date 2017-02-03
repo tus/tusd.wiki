@@ -54,7 +54,7 @@ Date: Fri, 08 Jul 2016 07:51:20 GMT
 Tus-Extension: creation,termination,concatenation
 Tus-Max-Size: 42949672960
 Tus-Resumable: 1.0.0
-Tus-Version: 1.0.0 @<--- @TODO Should this not rather be: Tusd-Version: 1.0.0
+Tus-Version: 1.0.0
 X-Content-Type-Options: nosniff
 Content-Length: 0
 Connection: keep-alive
