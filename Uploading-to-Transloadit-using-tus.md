@@ -90,14 +90,14 @@ If one tus upload if finished, Transloadit will automatically process it using t
 
 When you do the initial call to `api2.transloadit.com`, it also returns a property called `websocket_path`. For example `/ws20223`. It will already contain a leading slash for you. You can then make a websocket connection then on `api2-[[instance]].transloadit.com[[websocket_path]]`.
 
-To tell the API that you want events for a particular assembly, send it a `"assembly_connect"` event with {id: [[assembly_id]]} as the argument.
+To tell the API that you want events for a particular assembly, send it a `"assembly_connect"` event with `{id: [[assembly_id]]}` as the argument.
 
 You will then receive the following events:
 
-- "assembly_uploading_finished",
-- "assembly_upload_meta_data_extracted"
-- "assembly_finished"
-- "assembly_upload_finished" (file)
-- "assembly_result_finished" (file)
+- `"assembly_uploading_finished"`,
+- `"assembly_upload_meta_data_extracted"`
+- `"assembly_finished"`
+- `"assembly_upload_finished"` (file)
+- `"assembly_result_finished"` (file)
 
 Upload progress must currently be handled by the client. In the near future, we will also provide a `"progress"` websocket event.
