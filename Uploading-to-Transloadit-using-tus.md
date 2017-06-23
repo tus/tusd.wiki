@@ -81,7 +81,7 @@ If one tus upload if finished, Transloadit will automatically process it using t
 
 ## Getting progress (and more) events over Web Sockets
 
-When you do the `POST` request to `https:/api2.transloadit.com/assemblies`, it also returns a property called `websocket_url`. For example `https://api2-freja.transloadit.com/ws20277`. A Socket.io server is listening at this URL, providing you with real-time information about your assembly when connecting to it.
+When you do the `POST` request to `https://api2.transloadit.com/assemblies`, it also returns a property called `websocket_url`. For example `https://api2-freja.transloadit.com/ws20277`. A Socket.io server is listening at this URL, providing you with real-time information about your assembly when connecting to it.
 
 After you have opened a connection to the Web Socket URL, you have to tell the API that you want events for a particular assembly by sending a `"assembly_connect"` event with `{id: [[assembly_id]]}` as the argument.
 
