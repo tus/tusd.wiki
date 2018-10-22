@@ -18,7 +18,7 @@ This was the short version, now follows the more comprehensive!
 ## Creating a Resumable Assembly
 
 A `POST` request must be sent to the `https://api2.transloadit.com/assemblies` endpoint. As in the traditional approach (see https://transloadit.com/docs/api-docs/#create-a-new-assembly), its body must be multipart-encoded and must contain the `params` parameter which contains the usual information about authentication and instructions.
-However, additionally the **`tus_num_expected_upload_files`** parameter must be included. Its value is the integer number of how many uploads will be performed using the tus protocol.
+However, additionally the **`num_expected_upload_files`** parameter must be included. Its value is the integer number of how many uploads will be performed using the tus protocol.
 
 Following snippet contains an example HTTP request, which wants to perform two tus uploads:
 
@@ -32,7 +32,7 @@ Content-Disposition: form-data; name="params"
 
 {"auth":{"key":"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"},"steps":{"encode":{"robot":"/image/resize"}}}
 ------WebKitFormBoundaryIAWBI8vxocZzsG03
-Content-Disposition: form-data; name="tus_num_expected_upload_files"
+Content-Disposition: form-data; name="num_expected_upload_files"
 
 2
 ------WebKitFormBoundaryIAWBI8vxocZzsG03--
@@ -68,7 +68,7 @@ Here's one example, in which are uploading a file called `isaac.png` to the Asse
 
 ```http
 POST /resumable/files/ HTTP/1.1
-Content-Length:0
+Content-Length: 0
 Host: api2-freja.transloadit.com
 Tus-Resumable: 1.0.0
 Upload-Length: 24213
