@@ -1,9 +1,3 @@
-> **Update on April 11, 2017:**
->
-> The response after an Resumable Assembly is created contains now the entire assembly status instead of just the `status_endpoint` and `id` properties. Furthermore, latter two have been deprecated and will be removed soon. We updated the section below where you can find details on how do it now.
->
-> Secondly, the response also contains `tus_url` and `websocket_url` which should be used for connecting to Tus and Web Socket instead of crafting your own URL. We also refer to the corresponding sections for further details.
-
 ## Overview
 
 Historically, beyond importing files from sources, Transloadit had only one way for getting files to its servers for processing them. This is directly integrated with the creation of an Assembly by sending a `POST` request to the `/assemblies` endpoint. Alongside with the access keys and the assembly instructions, the actual files had to be inside this request via multipart, to be parsed by [node-formidable](https://github.com/felixge/node-formidable).
