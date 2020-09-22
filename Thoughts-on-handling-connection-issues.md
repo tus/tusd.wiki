@@ -11,3 +11,10 @@ The approaches from above discuss a server-side detection of connection issues. 
 So, if the connection is half-open, the client can just send a new request and the server will take care of cleaning up the previous request and making sure the upload can be modified again.
 
 Does this have security implications? Yes, an attacker can limit the availability of an upload resource. By sending a request to the upload URL, the attacker can interrupt the legitimate upload request. However, this is only possible if the upload URL is known and can also be prevented by authentication. 
+
+Tasks:
+- [ ] Measure current rate of 500 i/o timeout, 423 Locked and rate of unfinished uploads
+- [ ] Ensure that filestore and s3store properly handle cancellations
+- [ ] Implement a new memorylocker which can cancel other requests
+- [ ] Increase the default read timeout
+- [ ] Deploy and measure changes in error rates
